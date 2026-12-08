@@ -1,0 +1,591 @@
+<!DOCTYPE html>
+<html lang="mr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#7b1e16">
+<title>दयावान सरकार महाराष्ट्र राज्य</title>
+
+<style>
+/* ===== मुख्य पेजचे मूळ डिझाइन ===== */
+:root{
+  --maroon:#7b1e16;
+  --deep:#4b120f;
+  --saffron:#e9a52a;
+  --cream:#fffaf0;
+  --ink:#30251e;
+  --green:#176b45;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  color:var(--ink);
+  font-family:"Noto Sans Devanagari","Mangal",Arial,sans-serif;
+  background:
+    radial-gradient(circle at 10% 5%,rgba(233,165,42,.13),transparent 25rem),
+    linear-gradient(180deg,#fff9ec,#f8f1e5);
+  line-height:1.7;
+}
+.screen{display:none}
+.screen.active{display:block}
+
+/* ===== होम पेज ===== */
+#homeScreen .page-shell{max-width:980px;margin:26px auto;padding:0 16px 30px}
+#homeScreen .outer-frame{
+  border:3px solid var(--saffron);
+  border-radius:24px;
+  padding:8px;
+  background:#fffdf8;
+  box-shadow:0 12px 34px rgba(75,18,15,.12);
+}
+#homeScreen .inner-frame{
+  border:1px solid rgba(123,30,22,.35);
+  border-radius:17px;
+  overflow:hidden;
+}
+#homeScreen .hero{
+  text-align:center;
+  padding:34px 22px 30px;
+  color:#fff;
+  background:linear-gradient(135deg,var(--deep),var(--maroon) 58%,#9a3420);
+  position:relative;
+}
+#homeScreen .flagline{color:#ffd98a;font-size:18px;font-weight:700;letter-spacing:.3px}
+#homeScreen h1{font-size:clamp(27px,5vw,42px);line-height:1.35;margin:8px 0 10px}
+#homeScreen .motto{font-size:clamp(17px,3vw,22px);color:#ffe7b4;font-weight:700;margin:0}
+#homeScreen .hero-rule{height:3px;width:100px;background:var(--saffron);margin:20px auto 0;border-radius:9px}
+#homeScreen .intro{
+  margin:22px auto 0;
+  max-width:760px;
+  padding:17px 20px;
+  background:var(--cream);
+  border:1px solid #efd8aa;
+  border-left:5px solid var(--saffron);
+  border-radius:12px;
+  font-size:17px;
+}
+#homeScreen .content{padding:25px 22px 30px}
+#homeScreen .section-heading{
+  text-align:center;color:var(--maroon);font-size:24px;
+  margin:0 0 18px;
+}
+#homeScreen .benefits{
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px;
+  counter-reset:benefit;
+}
+#homeScreen .benefit{
+  counter-increment:benefit;
+  position:relative;
+  padding:15px 15px 15px 58px;
+  background:#fffdf8;
+  border:1px solid #ead8b9;
+  border-radius:13px;
+  min-height:82px;
+  box-shadow:0 3px 9px rgba(75,18,15,.045);
+}
+#homeScreen .benefit:before{
+  content:counter(benefit);
+  position:absolute;left:14px;top:15px;
+  width:31px;height:31px;border-radius:50%;
+  display:grid;place-items:center;
+  color:#fff;background:var(--maroon);font-weight:700;
+}
+#homeScreen .support{
+  margin-top:22px;padding:19px;
+  background:#fff5df;border:2px solid #e8bd68;border-radius:15px;
+  text-align:center;
+}
+#homeScreen .support h2{margin:0 0 8px;color:var(--maroon);font-size:22px}
+#homeScreen .support p{margin:0}
+#homeScreen .closing{
+  text-align:center;margin:22px 0 0;padding:19px;
+  border:1px dashed #c98c36;border-radius:14px;background:#fffdf8;
+}
+#homeScreen .closing .call{font-size:19px;font-weight:700;color:var(--green);margin:0 0 8px}
+#homeScreen .closing .brand{font-weight:800;color:var(--maroon);font-size:19px;margin:0}
+#homeScreen .closing .values{color:#81531c;font-weight:700;margin:2px 0 8px}
+#homeScreen .closing .last{margin:0;font-weight:700}
+#homeScreen .action-area{text-align:center;padding:26px 18px 30px;background:#f8edda;border-top:1px solid #ead8b9}
+#homeScreen .action-area p{margin:0 0 13px}
+#homeScreen .register-btn{
+  display:inline-block;padding:14px 34px;border-radius:999px;
+  color:white;background:linear-gradient(135deg,#176b45,#0e5133);
+  border:2px solid #d7ad51;text-decoration:none;font-weight:800;
+  font-size:19px;box-shadow:0 6px 16px rgba(23,107,69,.2);
+  transition:transform .15s,box-shadow .15s;cursor:pointer;
+}
+#homeScreen .register-btn:hover{transform:translateY(-2px);box-shadow:0 9px 20px rgba(23,107,69,.25)}
+#homeScreen .footnote{font-size:13px;color:#77685a;margin-top:12px}
+
+/* ===== नोंदणी फॉर्मचे मूळ डिझाइन ===== */
+#registrationScreen{
+  font-family:system-ui,-apple-system,"Noto Sans Devanagari",sans-serif;
+  background:linear-gradient(135deg,#fff7e9,#f8eee5);
+  color:#292421;
+  min-height:100vh;
+}
+#registrationScreen .reg-header{
+  background:linear-gradient(120deg,#4e1118,#781b24);
+  color:white;text-align:center;padding:28px 16px 24px;
+  border-bottom:5px solid #e58b22;
+}
+#registrationScreen .reg-header .flag{font-size:22px}
+#registrationScreen .reg-header h1{font-size:clamp(23px,4vw,34px);margin:8px 0}
+#registrationScreen .reg-header p{margin:0;color:#ffe8c9}
+#registrationScreen .reg-main{max-width:900px;margin:28px auto;padding:0 14px 40px}
+#registrationScreen .reg-intro,
+#registrationScreen .form-card{
+  background:white;border:1px solid #eadcc9;border-radius:18px;
+  box-shadow:0 8px 28px #5c2c1710;
+}
+#registrationScreen .reg-intro{
+  padding:18px 22px;margin-bottom:18px;border-left:5px solid #e58b22;
+}
+#registrationScreen .reg-intro p{margin:0;line-height:1.8}
+#registrationScreen form{padding:22px}
+#registrationScreen .section{margin:0 0 22px}
+#registrationScreen .section h2{
+  font-size:19px;color:#781b24;padding-bottom:9px;
+  border-bottom:1px solid #eadcc9;margin:0 0 15px;
+}
+#registrationScreen .grid{
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px;
+}
+#registrationScreen .field{min-width:0}
+#registrationScreen .field.full{grid-column:1/-1}
+#registrationScreen label,
+#registrationScreen .legend{
+  display:block;font-weight:650;font-size:14px;margin:0 0 7px;
+}
+#registrationScreen .req{color:#b42318}
+#registrationScreen input,
+#registrationScreen select,
+#registrationScreen textarea{
+  width:100%;padding:12px 13px;border:1px solid #d8c9b8;
+  border-radius:10px;font:inherit;background:#fffdfa;color:#292421;outline:none;
+}
+#registrationScreen input:focus,
+#registrationScreen select:focus,
+#registrationScreen textarea:focus{
+  border-color:#e58b22;box-shadow:0 0 0 3px #e58b2220;
+}
+#registrationScreen textarea{min-height:88px;resize:vertical}
+#registrationScreen .choice-wrap{display:flex;flex-wrap:wrap;gap:9px}
+#registrationScreen .choice{
+  display:flex;align-items:center;gap:7px;border:1px solid #eadcc9;
+  border-radius:10px;padding:9px 11px;font-size:14px;background:#fffdfa;
+}
+#registrationScreen .choice input{
+  width:auto;margin:0;accent-color:#781b24;
+}
+#registrationScreen .consent{
+  background:#fff8e9;padding:13px;border-radius:12px;
+  border:1px solid #f0dfbd;line-height:1.7;
+}
+#registrationScreen .consent label{
+  display:flex;gap:10px;align-items:flex-start;margin:0;
+}
+#registrationScreen .consent input{
+  width:auto;margin-top:6px;accent-color:#781b24;
+}
+#registrationScreen .actions{margin-top:20px;text-align:center}
+#registrationScreen .submit{
+  border:0;border-radius:999px;
+  background:linear-gradient(90deg,#781b24,#9b2931);
+  color:white;font:700 17px inherit;padding:14px 34px;
+  cursor:pointer;box-shadow:0 6px 15px #781b2430;
+}
+#registrationScreen .submit:disabled{opacity:.65;cursor:wait}
+#registrationScreen .note{font-size:12px;color:#706761;margin-top:12px}
+#registrationScreen .reg-footer{text-align:center;padding:16px;color:#78675c;font-size:13px}
+#registrationScreen #error{
+  color:#b42318;font-size:14px;margin-top:12px;white-space:pre-wrap;
+}
+#registrationScreen .back-btn{
+  display:block;margin:0 auto 20px;background:#fff;color:#781b24;
+  border:1px solid #781b24;border-radius:25px;padding:9px 20px;
+  font-weight:700;cursor:pointer;
+}
+
+/* ===== धन्यवाद पेज ===== */
+#thankYouScreen{
+  min-height:100vh;display:none;place-items:center;padding:20px;
+  background:linear-gradient(135deg,#fff7e9,#f8eee5);
+  font-family:system-ui,-apple-system,"Noto Sans Devanagari",sans-serif;
+  color:#292421;
+}
+#thankYouScreen.active{display:grid}
+#thankYouScreen .thank-card{
+  max-width:620px;width:100%;background:#fff;border:1px solid #eadcc9;
+  border-top:6px solid #e58b22;border-radius:20px;padding:34px 24px;
+  text-align:center;box-shadow:0 12px 35px #5c2c1712;
+}
+#thankYouScreen h1{color:#781b24;margin:10px 0}
+#thankYouScreen p{line-height:1.9}
+#thankYouScreen .mark{font-size:38px}
+#thankYouScreen .home-btn{
+  display:inline-block;margin-top:14px;background:#781b24;color:#fff;
+  border:0;text-decoration:none;padding:13px 26px;border-radius:30px;
+  font-weight:700;cursor:pointer;font-size:16px;
+}
+#thankYouScreen .small{font-size:13px;color:#706761}
+
+/* ===== मोबाईल स्क्रीन ===== */
+@media(max-width:650px){
+  #homeScreen .page-shell{margin:10px auto;padding:0 9px 18px}
+  #homeScreen .outer-frame{padding:5px;border-radius:18px}
+  #homeScreen .inner-frame{border-radius:13px}
+  #homeScreen .hero{padding:27px 14px 24px}
+  #homeScreen .content{padding:22px 14px}
+  #homeScreen .benefits{grid-template-columns:1fr;gap:10px}
+  #homeScreen .benefit{min-height:unset}
+  #homeScreen .intro{font-size:16px;padding:14px}
+  #homeScreen .section-heading{font-size:21px}
+}
+@media(max-width:620px){
+  #registrationScreen .grid{grid-template-columns:1fr}
+  #registrationScreen form{padding:17px}
+  #registrationScreen .field.full{grid-column:auto}
+  #registrationScreen .reg-header{padding-top:22px}
+}
+</style>
+</head>
+
+<body>
+
+<!-- ================= पहिला स्क्रीन : मुख्य पेज ================= -->
+<section id="homeScreen" class="screen active">
+  <main class="page-shell">
+    <div class="outer-frame">
+      <div class="inner-frame">
+
+        <header class="hero">
+          <div class="flagline">🚩 समाजहित • सेवा • समर्पण 🚩</div>
+          <h1>दयावान सरकार महाराष्ट्र राज्य</h1>
+          <p class="motto">चला, समाजहितासाठी एकत्र येऊया!</p>
+          <div class="hero-rule"></div>
+        </header>
+
+        <section class="content">
+          <div class="intro">
+            आपला समाज अधिक सक्षम, जागरूक आणि प्रगत करण्यासाठी
+            <strong>दयावान सरकार महाराष्ट्र राज्य</strong> या सामाजिक व्यासपीठाचे सभासद व्हा!
+          </div>
+
+          <h2 class="section-heading">🌟 सभासद होण्याचे फायदे 🌟</h2>
+
+          <div class="benefits">
+            <div class="benefit">सामाजिक व जनहिताच्या उपक्रमांमध्ये सहभागी होण्याची संधी.</div>
+            <div class="benefit">विविध सामाजिक प्रश्नांवर आपले मत मांडण्याचे व्यासपीठ.</div>
+            <div class="benefit">गरजू व वंचित घटकांना मदत करण्यासाठी सहकार्य.</div>
+            <div class="benefit">सामाजिक, शैक्षणिक व आरोग्यविषयक उपक्रमांची माहिती.</div>
+            <div class="benefit">नवीन लोकांशी संपर्क व सामाजिक कार्याचे नेटवर्क वाढवण्याची संधी.</div>
+            <div class="benefit">समाजसेवा, नेतृत्व आणि संघटन कौशल्य विकसित करण्याची संधी.</div>
+            <div class="benefit">समाजाच्या सर्वांगीण विकासासाठी योगदान देण्याची संधी.</div>
+            <div class="benefit">आपल्या कोणत्याही अडचणीत दयावान सरकारची नेहमी साथ आणि सहकार्य! उदा. जमिनीचे व्यवहार, नगरपालिका प्रश्न, पोलिस स्टेशन समस्या, आर्थिक व्यवहारसंबंधीचे प्रश्न, विनाकारण गुंड प्रवृत्तीच्या लोकांचा होणारा त्रास.</div>
+          </div>
+
+          <div class="support">
+            <h2>🤝 आपली अडचण, आपली समस्या...</h2>
+            <p><strong>आम्ही आहोत आपल्या सोबत!</strong></p>
+          </div>
+
+          <div class="closing">
+            <p class="call">आजच सभासद नोंदणी करा आणि समाजहिताच्या या कार्यात आपले मोलाचे योगदान द्या.</p>
+            <p class="brand">🚩 दयावान सरकार महाराष्ट्र राज्य 🚩</p>
+            <p class="values">सेवा • समर्पण • सामाजिक बांधिलकी</p>
+            <p class="last">चला, एकत्र येऊया... समाजासाठी काहीतरी करूया!</p>
+          </div>
+        </section>
+
+        <section class="action-area" id="membership">
+          <p><strong>समाजहिताच्या कार्यात सहभागी होण्यासाठी खालील बटणावर क्लिक करा.</strong></p>
+          <button class="register-btn" type="button" onclick="showScreen('registrationScreen')">
+            सभासद नोंदणी
+          </button>
+          <div class="footnote">सभासद नोंदणी फॉर्म उघडण्यासाठी वरील बटणावर क्लिक करा.</div>
+        </section>
+
+      </div>
+    </div>
+  </main>
+</section>
+
+
+<!-- ================= दुसरा स्क्रीन : सभासद नोंदणी फॉर्म ================= -->
+<section id="registrationScreen" class="screen">
+
+  <header class="reg-header">
+    <div class="flag">🚩 दयावान सरकार महाराष्ट्र राज्य 🚩</div>
+    <h1>सभासद नोंदणी फॉर्म</h1>
+    <p>सेवा • समर्पण • सामाजिक बांधिलकी</p>
+  </header>
+
+  <main class="reg-main">
+    <button class="back-btn" type="button" onclick="showScreen('homeScreen')">
+      ← मुख्य पेजवर परत जा
+    </button>
+
+    <div class="reg-intro">
+      <p>दयावान सरकार महाराष्ट्र राज्याच्या सामाजिक कार्यात सहभागी होण्यासाठी खालील माहिती काळजीपूर्वक भरा. (<span class="req">*</span>) असलेली माहिती आवश्यक आहे.</p>
+    </div>
+
+    <div class="form-card">
+      <form id="registrationForm">
+
+        <section class="section">
+          <h2>१. वैयक्तिक माहिती</h2>
+          <div class="grid">
+
+            <div class="field">
+              <label for="fullName">पूर्ण नाव <span class="req">*</span></label>
+              <input id="fullName" name="fullName" required maxlength="120" autocomplete="name">
+            </div>
+
+            <div class="field">
+              <label for="mobile">मोबाईल नंबर <span class="req">*</span></label>
+              <input id="mobile" name="mobile" required inputmode="numeric" pattern="[0-9]{10}" maxlength="10" placeholder="१० अंकी मोबाईल नंबर">
+            </div>
+
+            <div class="field">
+              <label for="alternateMobile">पर्यायी मोबाईल नंबर</label>
+              <input id="alternateMobile" name="alternateMobile" inputmode="numeric" pattern="[0-9]{10}" maxlength="10">
+            </div>
+
+            <div class="field">
+              <label for="dob">जन्मतारीख</label>
+              <input id="dob" name="dob" type="date">
+            </div>
+
+            <div class="field">
+              <label for="gender">लिंग</label>
+              <select id="gender" name="gender">
+                <option value="">निवडा</option>
+                <option>पुरुष</option>
+                <option>महिला</option>
+                <option>इतर</option>
+                <option>सांगू इच्छित नाही</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label for="occupation">व्यवसाय</label>
+              <input id="occupation" name="occupation">
+            </div>
+
+          </div>
+        </section>
+
+        <section class="section">
+          <h2>२. पत्त्याची माहिती</h2>
+          <div class="grid">
+
+            <div class="field">
+              <label for="village">गाव / शहर</label>
+              <input id="village" name="village">
+            </div>
+
+            <div class="field">
+              <label for="taluka">तालुका</label>
+              <input id="taluka" name="taluka">
+            </div>
+
+            <div class="field">
+              <label for="district">जिल्हा</label>
+              <input id="district" name="district">
+            </div>
+
+            <div class="field full">
+              <label for="address">संपूर्ण पत्ता</label>
+              <textarea id="address" name="address"></textarea>
+            </div>
+
+          </div>
+        </section>
+
+        <section class="section">
+          <h2>३. सामाजिक कार्य व कौशल्ये</h2>
+          <div class="grid">
+
+            <div class="field full">
+              <span class="legend">सामाजिक कार्यातील आवड</span>
+              <div class="choice-wrap">
+                <label class="choice"><input type="checkbox" name="interests" value="समाजसेवा"> समाजसेवा</label>
+                <label class="choice"><input type="checkbox" name="interests" value="जनहिताचे प्रश्न"> जनहिताचे प्रश्न</label>
+                <label class="choice"><input type="checkbox" name="interests" value="शिक्षण"> शिक्षण</label>
+                <label class="choice"><input type="checkbox" name="interests" value="आरोग्य"> आरोग्य</label>
+                <label class="choice"><input type="checkbox" name="interests" value="गरजूंची मदत"> गरजूंची मदत</label>
+                <label class="choice"><input type="checkbox" name="interests" value="संघटन व नेतृत्व"> संघटन व नेतृत्व</label>
+              </div>
+            </div>
+
+            <div class="field full">
+              <label for="skills">कौशल्ये / मदतीची क्षेत्रे</label>
+              <textarea id="skills" name="skills" placeholder="उदा. मार्गदर्शन, जनसंपर्क, आयोजन, कायदेशीर/शैक्षणिक मदत..."></textarea>
+            </div>
+
+            <div class="field full">
+              <label for="experience">सामाजिक कार्याचा अनुभव</label>
+              <textarea id="experience" name="experience"></textarea>
+            </div>
+
+          </div>
+        </section>
+
+        <section class="section">
+          <h2>४. सहभागाचा प्रकार</h2>
+          <div class="choice-wrap">
+            <label class="choice"><input type="radio" name="participationType" value="सक्रिय सभासद"> सक्रिय सभासद</label>
+            <label class="choice"><input type="radio" name="participationType" value="सहयोगी सभासद"> सहयोगी सभासद</label>
+            <label class="choice"><input type="radio" name="participationType" value="स्वयंसेवक"> स्वयंसेवक</label>
+            <label class="choice"><input type="radio" name="participationType" value="मार्गदर्शक"> मार्गदर्शक</label>
+          </div>
+        </section>
+
+        <section class="section">
+          <h2>५. संमती</h2>
+          <div class="consent">
+            <label>
+              <input type="checkbox" id="consent" required>
+              <span>मी दिलेली माहिती माझ्या माहितीनुसार खरी असल्याचे घोषित करतो/करते आणि दयावान सरकार महाराष्ट्र राज्याच्या सामाजिक उपक्रमांमध्ये सहभागी होण्यास संमती देतो/देते. <span class="req">*</span></span>
+            </label>
+          </div>
+        </section>
+
+        <div class="actions">
+          <button class="submit" id="submitBtn" type="submit">नोंदणी सबमिट करा</button>
+          <div id="error" role="alert"></div>
+          <div class="note">तुमची माहिती सभासद नोंदणीसाठी वापरली जाईल.</div>
+        </div>
+
+      </form>
+    </div>
+  </main>
+
+  <footer class="reg-footer">🚩 दयावान सरकार महाराष्ट्र राज्य 🚩</footer>
+</section>
+
+
+<!-- ================= तिसरा स्क्रीन : धन्यवाद ================= -->
+<section id="thankYouScreen" class="screen">
+  <main class="thank-card">
+    <div class="mark">🙏</div>
+    <h1>मनःपूर्वक धन्यवाद!</h1>
+    <p>दयावान सरकार महाराष्ट्र राज्याच्या सभासद नोंदणी प्रक्रियेत सहभागी झाल्याबद्दल आपले आभार.</p>
+    <p id="thankMemberId"></p>
+    <p><strong>सेवा • समर्पण • सामाजिक बांधिलकी</strong></p>
+    <p>चला, एकत्र येऊया... समाजासाठी काहीतरी करूया!</p>
+    <button class="home-btn" type="button" onclick="showScreen('homeScreen')">
+      मुख्य पेजवर परत जा
+    </button>
+  </main>
+</section>
+
+
+<script>
+/* ===== तीन स्क्रीन एकाच HTML मध्ये बदलण्यासाठी ===== */
+function showScreen(screenId){
+  document.querySelectorAll(".screen").forEach(function(screen){
+    screen.classList.remove("active");
+  });
+
+  document.getElementById(screenId).classList.add("active");
+  window.scrollTo({top:0, behavior:"smooth"});
+}
+
+
+/* ===== Google Apps Script Web App URL ===== */
+const WEB_APP_URL = "https://script.google.com/macros/s/AKfycbzQqVWFeBNvJSn8s32_IiydcgI98yZJhoWSQumGAST7jhcR9EtMJ7hDjiSLK0TH6DMb/exec";
+
+
+/* ===== सभासद नोंदणी फॉर्म सबमिट ===== */
+const form = document.getElementById("registrationForm");
+const submitBtn = document.getElementById("submitBtn");
+const errorBox = document.getElementById("error");
+
+form.addEventListener("submit", async function(event){
+  event.preventDefault();
+  errorBox.textContent = "";
+
+  const mobile = form.elements["mobile"].value.trim();
+  const altMobile = form.elements["alternateMobile"].value.trim();
+
+  if(!/^[0-9]{10}$/.test(mobile)){
+    errorBox.textContent = "कृपया १० अंकी मोबाईल नंबर भरा.";
+    return;
+  }
+
+  if(altMobile && !/^[0-9]{10}$/.test(altMobile)){
+    errorBox.textContent = "पर्यायी मोबाईल नंबर १० अंकी असावा.";
+    return;
+  }
+
+  if(!document.getElementById("consent").checked){
+    errorBox.textContent = "कृपया संमती निवडा.";
+    return;
+  }
+
+  const payload = {
+    fullName: form.elements["fullName"].value.trim(),
+    mobile: mobile,
+    alternateMobile: altMobile,
+    dob: form.elements["dob"].value,
+    gender: form.elements["gender"].value,
+    occupation: form.elements["occupation"].value.trim(),
+    village: form.elements["village"].value.trim(),
+    taluka: form.elements["taluka"].value.trim(),
+    district: form.elements["district"].value.trim(),
+    address: form.elements["address"].value.trim(),
+    interests: Array.from(
+      form.querySelectorAll('input[name="interests"]:checked')
+    ).map(function(item){ return item.value; }),
+    skills: form.elements["skills"].value.trim(),
+    experience: form.elements["experience"].value.trim(),
+    participationType:
+      form.querySelector('input[name="participationType"]:checked')?.value || "",
+    consent: true
+  };
+
+  submitBtn.disabled = true;
+  submitBtn.textContent = "नोंदणी पाठवत आहोत...";
+
+  try{
+    const response = await fetch(WEB_APP_URL,{
+      method:"POST",
+      headers:{
+        "Content-Type":"text/plain;charset=utf-8"
+      },
+      body:JSON.stringify(payload),
+      redirect:"follow"
+    });
+
+    const result = await response.json();
+
+    if(!result.success){
+      throw new Error(result.message || "नोंदणी पूर्ण झाली नाही.");
+    }
+
+    /* नोंदणी यशस्वी झाल्यावर तिसरा स्क्रीन */
+    document.getElementById("thankMemberId").textContent =
+      result.membershipId
+      ? "आपला सभासद आयडी: " + result.membershipId
+      : "";
+
+    form.reset();
+    showScreen("thankYouScreen");
+
+  }catch(error){
+    errorBox.textContent =
+      "नोंदणी पाठवताना अडचण आली. इंटरनेट/वेब अॅप परवानगी तपासा आणि पुन्हा प्रयत्न करा. तपशील: "
+      + error.message;
+
+  }finally{
+    submitBtn.disabled = false;
+    submitBtn.textContent = "नोंदणी सबमिट करा";
+  }
+});
+</script>
+
+</body>
+</html>
